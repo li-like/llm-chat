@@ -1,0 +1,5 @@
+# 不需要提交的文件夹
+__pycache__/
+.ipynb_checkpoints/
+# 不需要提交的文件
+.env

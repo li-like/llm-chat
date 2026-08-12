@@ -1,8 +1,8 @@
 import gradio as gr
 from llm_client import ask_deepseek
 
-def chat(message, history):
-    history_deepseek = [{"role": "system", 'content': "You are a helpful assistant"}]
+def chat(message, history,system_prompt):
+    history_deepseek = [{"role": "system", 'content': system_prompt}]
     for msg in history:
         if msg["role"] == "user":
             history_deepseek.append({"role": "user", "content": f"{msg['content'][0]['text']}"})
@@ -12,5 +12,8 @@ def chat(message, history):
     return ask_deepseek(history_deepseek)
 
 
-demo = gr.ChatInterface(fn=chat)
+demo = gr.ChatInterface(fn=chat,    
+        additional_inputs=[
+        gr.Textbox("你是一个科技公司的顶级程序员，架构师，有着丰富教授实习生和学员的经验.", label="System Prompt")
+    ],)
 demo.launch()
